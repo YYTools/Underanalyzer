@@ -69,7 +69,7 @@ public sealed class ASTPrinter(DecompileContext context)
     /// Pushes a context onto the fragment context stack.
     /// Each fragment has its own expression stack, struct argument list, etc.
     /// </summary>
-    internal void PushFragmentContext(ASTFragmentContext context)
+    public void PushFragmentContext(ASTFragmentContext context)
     {
         FragmentContextStack.Push(context);
         TopFragmentContext = context;
@@ -78,7 +78,7 @@ public sealed class ASTPrinter(DecompileContext context)
     /// <summary>
     /// Pops a fragment off of the fragment context stack.
     /// </summary>
-    internal void PopFragmentContext()
+    public void PopFragmentContext()
     {
         FragmentContextStack.Pop();
         if (FragmentContextStack.Count > 0)
