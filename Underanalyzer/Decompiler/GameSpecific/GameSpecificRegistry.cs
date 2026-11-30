@@ -17,7 +17,7 @@ namespace Underanalyzer.Decompiler.GameSpecific;
 /// </summary>
 public class GameSpecificRegistry
 {
-    private Dictionary<string, IMacroType> MacroTypes { get; }
+    public Dictionary<string, IMacroType> MacroTypes { get; }
     public GlobalMacroTypeResolver MacroResolver { get; }
     public NamedArgumentResolver NamedArgumentResolver { get; }
 
