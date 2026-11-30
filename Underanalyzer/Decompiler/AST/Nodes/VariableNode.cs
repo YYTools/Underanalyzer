@@ -42,7 +42,12 @@ public class VariableNode(IGMVariable variable, VariableType referenceType, IExp
     /// If true, means that this variable was pushed with a normal <see cref="Opcode.Push"/> opcode.
     /// </summary>
     public bool RegularPush { get; } = regularPush;
-
+    
+    /// <summary>
+    /// Whether this variable node should not prepend "self."
+    /// </summary>
+    public bool ForceNoSelf { get; set; } = false;
+    
     /// <summary>
     /// Whether this variable node should be forced to print "self." if it is able to.
     /// Meant for tracking obscure compiler quirks.
@@ -352,11 +357,13 @@ public class VariableNode(IGMVariable variable, VariableType referenceType, IExp
                 {
                     case (int)InstanceType.Self:
                     case (int)InstanceType.Builtin:
-                        if (ForceSelf || 
-                            (value == (int)InstanceType.Self && ArrayIndices is null && printer.Context.GameContext.UsingSelfToBuiltin) ||
-                            leftInstType is { FromBuiltinFunction: true } ||
-                            printer.LocalVariableNames.Contains(Variable.Name.Content) ||
-                            printer.TopFragmentContext!.NamedArguments.Contains(Variable.Name.Content))
+                        var shouldPrintSelf = (ForceSelf ||
+                                               (value == (int)InstanceType.Self && ArrayIndices is null &&
+                                                printer.Context.GameContext.UsingSelfToBuiltin) ||
+                                               leftInstType is { FromBuiltinFunction: true } ||
+                                               printer.LocalVariableNames.Contains(Variable.Name.Content) ||
+                                               printer.TopFragmentContext!.NamedArguments.Contains(Variable.Name.Content));
+                        if (shouldPrintSelf && !ForceNoSelf)
                         {
                             // Need an explicit self in order to not conflict with local,
                             // or a specific compiler quirk involving "self." was found.
